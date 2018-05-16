@@ -2,3 +2,11 @@ This document describes about the high level design architecture, process flow, 
 
 # Entity Relationship Diagram
 
+There are mainly 3 entities involved.
+* Email
+* Template
+* Log
+
+## 
+
+
