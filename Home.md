@@ -5,8 +5,7 @@ This document describes about the below
 * Overview
 * High level architecture and design
 * Information Model
-* REST API end points 
-* Use case workflows
+* REST API end points and Use case diagram
 * Swagger API contract for Admin and Application users
 * Tech stack details
 * Pre-requisites
@@ -23,7 +22,7 @@ Mail merger application is designed to send emails to users of the external appl
 Key use cases include sending an email to an individual user and broadcasting an email to multiple users at once. HTML template files are used to represent the email's boilerplate text and graphics. Within the boilerplate are placeholder markers for content provided by the application as a list of "name-value" pairs. The name of each pair identifies a marker location within the boilerplate to be replaced; the value of each pair contains the text to be inserted into that location.
 
 ## High level architecture and design
-<Image1>
+image..
 
 Mail-Merger application is designed using AWS serverless architecture framework. 
 
@@ -81,6 +80,7 @@ Mail-Merger application is designed using AWS serverless architecture framework.
 	  Data gets replicated between the regions using dynamo db streams over KPL-KCL architecture
 	  
 ## Information Model
+image...
 
 This diagram shows the main entities involved and their replationship
 
@@ -131,10 +131,27 @@ DELETE /mail-merger/email/templates/{name}
 GET /mail-merger/email/logs
 POST /mail-merger/email/send ( Note: here send as control resource)
 
-### Use case diagram and API End Points:
+### REST API end points and Use case diagram
 image...
 
-The above 
+The above diagram shows the REST end points that can be accessed by the administrator and external application.
+
+* Administrator
+1. Create Templates: POST /mail-merger/email/templates
+2. Update Template:  PUT /mail-merger/email/templates/{name}
+3. Delete Template: DELETE /mail-merger/email/templates/{name}
+4. Find all templates: GET /mail-merger/email/templates
+5. Find by template name: GET /mail-merger/email/templates/{name}
+6. Find all logs: GET /mail-merger/email/logs
+
+* Application
+1. Find all templates: GET /mail-merger/email/templates
+2. Find by template name: GET /mail-merger/email/templates/{name}
+3. Send Email: POST /mail-merger/email/send
+
+
+
+
 
 
 
