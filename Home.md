@@ -150,15 +150,19 @@ The above diagram shows the REST end points that can be accessed by the administ
 3. Send Email: POST /mail-merger/email/send
 
 ## Swagger API contract for Admin and External Application
+
 * Admin API contract specification
   image..link
 Administrator can access the below end points by loading the swagger template from https://editor.swagger.io/
 
 1. Create Templates: POST /mail-merger/email/templates
    Refer json request sample: mail-merger/request/create_template.json
+  
+**NOTE:** zip file is encoded as base64 encoded byte string and this is the body attribute value provided in the json.
 
 2. Update Template:  PUT /mail-merger/email/templates/{name}
    Refer json request sample: mail-merger/request/update_template.json
+**NOTE:** zip file is encoded as base64 encoded byte string and this is the body attribute value provided in the json.
 
 3. Delete Template: DELETE /mail-merger/email/templates/{name}
    Refer json request sample: mail-merger/request/delete_template.json
