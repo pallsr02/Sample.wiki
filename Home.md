@@ -89,11 +89,13 @@ This diagram shows the main entities involved and their replationship
 The below properties define the email entity
 
 1. requestId* - This is the primary key and identifies unique application request to send email
-2. templateName - template name associated with the email
-3. distributionList - distribution list to which the email needs to be sent
-4. replacementParams - comma separated key value pairs, that will be replaced in templat3 (user:Team3,today:5/16/2018)
-5. email priority, an integer between 1 to 10 , 1 as the highest priority ghest priority 
-6. subject - Su, this optionalail, this optional
+2. templateName* - template name associated with the email
+3. distributionList* - distribution list to which the email needs to be sent
+4. replacementParams* - comma separated key value pairs, that will be replaced in templat3 (user:Team3,today:5/16/2018)
+5. priority* - sets email priority , an integer between 1 to 10 , 1 as the highest and 10 as the lowest priority 
+6. subject(O) - Subject of the email, this is optional 
+     *indicates the mandatory and O represents optional 
+
 
 
 ## Template
