@@ -33,33 +33,33 @@ Mail-Merger application is designed using AWS serverless architecture framework.
 
 2. API regional end points to access serverless backend:
 
-	Lambda function is deployed with spring lambda container handler to do the spring MVC routing to access the rest apis. SWAGGER configurations are enabled to access the SWAGGER 
-	api-docs and SWAGGER UI to access the rest apis. API end points are configured over the lambda function via AWS Proxy integration, all web requests coming from the Website will be invoking the backend API end points.
-	Backedn API end points are mainly email templates api and email processor api. Templates api uses the AWS resources of S3 bucket to store the email templates and dynamo DB to store the metadata of templates.
-	and email processor api uses dynamo db to store the metadata of the email logs and send the email to the users provided in the distribution list.
+	Lambda function is deployed with spring lambda container handler to do the spring MVC routing to access the rest api's. API end points are configured over the lambda function via AWS Proxy integration, all web requests coming from the Website will be invoking the backend API end points.
+	Backend API end points are Templates API and Email Send API. 
+ Templates API uses AWS S3 bucket to store the email templates and dynamo DB to store the metadata of templates.
+ Email Send API uses dynamo db to store the metadata of the email logs and sends email to the users.
 	S3 version is enabled to support the update operations. KMS-SSE is used to enable serverside encryption in S3 bucket and DynamoDB
+        **NOTE:** Springboot is used to load the swagger configurations and access the SWAGGER api-docs and SWAGGER UI  in the local environment setup. 
 
 3. API Authorization:
-
-	Trust Builder/PING can be used as authorizers to do the TAM authentication and authorization. In higher environments(QA,PSE and PROD), DTCC participants and users can access the website url via DTCC portal.
+	Trust Builder/PING are DTCC custom authorizers to do the TAM authentication and authorization. In higher environments(QA,PSE and PROD), DTCC participants and users can access the website url via DTCC portal.
 	DTCC portal redirects the browser request to the Datapower to do the TAM authentication	and authorization via CRS and TrustBuilder. Since TrustBuilder or PING(up coming) needs more DTCC infrastructure configurations, 
-	we have used IPAuthorizer to prevent the public traffic from internet. IP Authorizer is a lambda function created to white list the DTCC traffic and deny the external traffic coming from internet.
+	and  IPAuthorizer can be used to prevent the public traffic from the internet.
+IP Authorizer is a lambda function created to white list the DTCC traffic and deny the external traffic coming from the internet.
 	
 4. Security: 
    
-	IAM roles are used to get the invoke permissions from API to lambda function and Lambda to access S3 buckets and Lambda to access dynamodb
+	IAM roles and policies are set up to get the invoke permissions from API to lambda function
+        IAM roles and policies are set up to get the invoke permissions from lambda to S3 bucket
+        IAM roles and policies are set up to get the invoke permissions from lambda to dynamodb
 	SSE-KMS is used as server side encryption for S3 buckets and dynamo database
 	STS assume role is used to spin up the AWS infrastructure using terraform templates
 	AWS certificate manager is required to do the Route53 configuration over API custom domain end point.
 	
 5. Monitoring:
+	API end points should be enabled for Access logging and Cloudwatch logs for the debug and audit process.
 
-	API end point should be enabled for Access logging and Cloudwatch logs for the debug and audit process.
-		
-		
-6. Route 53 needs to be configured for the client facing domain name.
-		
-   
+6. Route 53 needs to be set up for the client facing domain name.
+ 
 7. Resilience:
 
    Route 53 active active set up based on latency:
@@ -73,7 +73,7 @@ Mail-Merger application is designed using AWS serverless architecture framework.
 	  In higher environments, health check regional end point should do a deep ping to check all services, a lambda function can check all the dependencies like other api services, 
 	  databases and external services
 	  
-	  Two S3 buckets for Static content and templates are setup for the cross region replication having buckets version enabled. Data will be replicated from from us-east-1 to us-west-2 having
+	  Two S3 buckets for Static content and templates are setup for the cross region replication having bucket version enabled. Data will be replicated from from us-east-1 to us-west-2 having
 	  a latency.
 	  
 	  Two dynamodb tables for Email logs and templates are created in us-east-1 and corresponding global tables are created in the us-west-2 region to set up the  cross regions replication.
