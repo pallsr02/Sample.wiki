@@ -1,3 +1,32 @@
+# Getting Started Mail Merger application
+
+This document describes about the below
+
+* Overview of the application
+* High level architecture and design
+* Information Model
+* REST API end points 
+* Use case workflows
+* Swagger API contract for Admin and Application users
+* Tech stack details
+* Pre-requisites
+* Provision environment and deployment instructions (CI-CD tools)  
+* Automation details
+* How to scale up for production
+* Security, resilience
+* how to run
+* sample example
+
+## Overview of the application
+
+Mail merger application is designed to send emails to users of the external application.
+Key use cases include sending an email to an individual user and broadcasting an email to multiple users at once. HTML template files are used to represent the email's boilerplate text and graphics. Within the boilerplate are placeholder markers for content provided by the application as a list of "name-value" pairs. The name of each pair identifies a marker location within the boilerplate to be replaced; the value of each pair contains the text to be inserted into that location.
+
+
+
+
+
+
 This document describes about the high level design architecture, process flow, various components involved, and the entity relationships.
 
 # Entity Relationship Diagram
