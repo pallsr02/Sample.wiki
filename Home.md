@@ -84,16 +84,16 @@ Mail-Merger application is designed using AWS serverless architecture framework.
 
 This diagram shows the main entities involved and their replationship
 
-* Email
+### Email
 
 The below properties define the email entity
 
-* requestId - This is the primary key and identifies unique application request to send email
-* templateName - template name associated with the email
-* distributionList - distribution list to which the email needs to be sent
-* replacementParams - comma separated key value pairs, that will be replaced in template (user:Team1,today:5/16/2018)
-* priority - 
-* subject - Subject of the email
+1. requestId* - This is the primary key and identifies unique application request to send email
+2. templateName - template name associated with the email
+3. distributionList - distribution list to which the email needs to be sent
+4. replacementParams - comma separated key value pairs, that will be replaced in templat3 (user:Team3,today:5/16/2018)
+5. email priority, an integer between 1 to 10 , 1 as the highest priority ghest priority 
+6. subject - Su, this optionalail, this optional
 
 
 ## Template
