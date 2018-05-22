@@ -3,19 +3,16 @@
 This document describes about the below
 
 * Overview
-* 
 * Information Model
 * REST API end points and Use case diagram
-* High level architecture and design
+* Technical Details
 * Swagger API contract for Admin and Application users
-* Tech stack details
-* Pre-requisites
-* Provision environment and deployment instructions (CI-CD tools)  
-* Automation details
+* Automation: Provision environment and deployment instructions (CI-CD tools) 
 * How to scale up for production
-* Security, resilience
+* Security, Resilience
 * how to run
 * sample example
+* Use case flow diagrams if time permits
 
 ## Overview
 
