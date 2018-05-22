@@ -88,13 +88,15 @@ This diagram shows the main entities involved and their replationship
 
 The below properties define the email entity
 
+*indicates the mandatory and O represents optional 
+
 1. requestId* - This is the primary key and identifies unique application request to send email
 2. templateName* - template name associated with the email
 3. distributionList* - distribution list to which the email needs to be sent
 4. replacementParams* - comma separated key value pairs, that will be replaced in templat3 (user:Team3,today:5/16/2018)
 5. priority* - sets email priority , an integer between 1 to 10 , 1 as the highest and 10 as the lowest priority 
 6. subject(O) - Subject of the email, this is optional 
-*indicates the mandatory and O represents optional 
+
 
 ### Template
 The below properties define Template entity. It represents the boilerplate content of the email and contains the placeholder markers that needs to be replaced by the user.
@@ -118,6 +120,21 @@ This entity describes the properties that will logged, during the email send pro
 6. replacementParams* - replacement parameters from the external application
 7. creationDateTime - creation date time of this log 
 
+Below API end points can be derived when we traverse through above information model.
+
+GET /mail-merger/email/templates
+GET /mail-merger/email/templates/{name}
+POST /mail-merger/email/templates
+PUT /mail-merger/email/templates/{name}
+DELETE /mail-merger/email/templates/{name}
+
+GET /mail-merger/email/logs
+POST /mail-merger/email/send ( Note: here send as control resource)
+
+### Use case diagram and API End Points:
+image...
+
+The above 
 
 
 
