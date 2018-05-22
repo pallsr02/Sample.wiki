@@ -80,31 +80,21 @@ Mail-Merger application is designed using AWS serverless architecture framework.
 	  Two dynamodb tables for Email logs and templates are created in us-east-1 and corresponding global tables are created in the us-west-2 region to set up the  cross regions replication.
 	  Data gets replicated between the regions using dynamo db streams over KPL-KCL architecture
 	  
+## Information Model
 
+This diagram shows the main entities involved and their replationship
 
-
-
-
-
-
-This document describes about the high level design architecture, process flow, various components involved, and the entity relationships.
-
-# Entity Relationship Diagram
-
-There are mainly 3 entities involved.
 * Email
-* Template
-* Log
 
-## Email 
-Email entity describes the following properties of the Email
+The below properties define the email entity
 
-* from - this is the unique keyfor the email entity, which identifies the from user the email came from
-* distributionList - distribution list to which the email needs to be sent
+* requestId - This is the primary key and identifies unique application request to send email
 * templateName - template name associated with the email
-* replacementParams - comma separated key value pairs, that will be replaced in template (user:Vijay,today:5/16/2018)
+* distributionList - distribution list to which the email needs to be sent
+* replacementParams - comma separated key value pairs, that will be replaced in template (user:Team1,today:5/16/2018)
+* priority - 
 * subject - Subject of the email
-* body - body of the email ( This is the template message after replacing the values in the template)
+
 
 ## Template
 This entity describes the properties of the entity
