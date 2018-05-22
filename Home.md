@@ -131,7 +131,7 @@ DELETE /mail-merger/email/templates/{name}
 GET /mail-merger/email/logs
 POST /mail-merger/email/send ( Note: here send as control resource)
 
-### REST API end points and Use case diagram
+## REST API end points and Use case diagram
 image...
 
 The above diagram shows the REST end points that can be accessed by the administrator and external application.
@@ -148,6 +148,13 @@ The above diagram shows the REST end points that can be accessed by the administ
 1. Find all templates: GET /mail-merger/email/templates
 2. Find by template name: GET /mail-merger/email/templates/{name}
 3. Send Email: POST /mail-merger/email/send
+
+## Swagger API contract for Admin and External Application
+* Admin API contract specification
+  image..link
+* External Application API contract specification
+ image..link
+
 
 
 
